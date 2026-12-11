@@ -1,0 +1,6 @@
+<div class="product-card-image">
+    <a href="{% url 'shop:product' product.pk %}">
+        {% include 'shop/product_image.html' %}
+    </a>
+    {% include 'shop/wishlist_button.html' %}
+</div>

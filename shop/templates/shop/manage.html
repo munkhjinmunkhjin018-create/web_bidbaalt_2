@@ -1,0 +1,19 @@
+{% extends 'pages/base.html' %}
+{% block title %}Manage products{% endblock %}
+{% block content %}
+<main class="shop-page shop-panel">
+    <h1>Manage products</h1>
+    {% if perms.shop.add_product %}<p><a href="{% url 'shop:product_create' %}">Add product</a></p>{% endif %}
+    <ul class="manage-list">
+        {% for product in products %}
+            <li>
+                {% include 'shop/product_name.html' %} — {{ product.category.name }}
+                {% if perms.shop.change_product %}<a href="{% url 'shop:product_edit' product.pk %}">Edit</a>{% endif %}
+                {% if perms.shop.delete_product %}<a href="{% url 'shop:product_delete' product.pk %}">Delete</a>{% endif %}
+            </li>
+        {% empty %}
+            <li>No products yet.</li>
+        {% endfor %}
+    </ul>
+</main>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'pages/base.html' %}
+{% block title %}Your bag{% endblock %}
+{% block content %}
+<main class="shop-page shop-panel">
+    <h1>Your bag</h1>
+    {% url 'shop:bag' as bag_url %}
+    {% include 'shop/bag_lines.html' with return_to=bag_url %}
+</main>
+{% endblock %}

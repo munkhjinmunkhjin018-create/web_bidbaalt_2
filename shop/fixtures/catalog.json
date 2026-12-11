@@ -1,0 +1,582 @@
+[
+  {
+    "model": "shop.category",
+    "fields": {
+      "slug": "systems",
+      "name": "THE SYSTEMS",
+      "position": 1
+    },
+    "pk": 1
+  },
+  {
+    "model": "shop.category",
+    "fields": {
+      "slug": "polish",
+      "name": "LONG LASTING POLISH",
+      "position": 2
+    },
+    "pk": 2
+  },
+  {
+    "model": "shop.category",
+    "fields": {
+      "slug": "pressons",
+      "name": "GLUE PRESS-ON MANIS",
+      "position": 3
+    },
+    "pk": 3
+  },
+  {
+    "model": "shop.category",
+    "fields": {
+      "slug": "care",
+      "name": "CARE & ESSENTIALS",
+      "position": 4
+    },
+    "pk": 4
+  },
+  {
+    "model": "shop.category",
+    "fields": {
+      "slug": "nailart",
+      "name": "NAIL ART",
+      "position": 5
+    },
+    "pk": 5
+  },
+  {
+    "model": "shop.product",
+    "pk": 1,
+    "fields": {
+      "category": 1,
+      "slug": "dip-mani-essential-system",
+      "name": "Dip Mani Essential System",
+      "description": "At-home manicure system with tools and essentials for nail prep and application.",
+      "price": "100.00",
+      "image": "",
+      "static_image": "pages/images/mani_system.webp",
+      "image_alt": "Dip Mani System",
+      "position": 1,
+      "show_in_shop": true,
+      "fall_collection": false,
+      "bestseller_position": null,
+      "search_position": null
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 2,
+    "fields": {
+      "category": 1,
+      "slug": "bonus-fall-mani-system",
+      "name": "Bonus Fall Mani System",
+      "description": "At-home manicure system with tools and essentials for nail prep and application.",
+      "price": "12.00",
+      "image": "",
+      "static_image": "pages/images/mani2.webp",
+      "image_alt": "Bonus Fall Mani System",
+      "position": 2,
+      "show_in_shop": true,
+      "fall_collection": false,
+      "bestseller_position": null,
+      "search_position": null
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 3,
+    "fields": {
+      "category": 1,
+      "slug": "fallwinter-gel-system",
+      "name": "Fall/Winter Gel System",
+      "description": "At-home manicure system with tools and essentials for nail prep and application.",
+      "price": "12.00",
+      "image": "",
+      "static_image": "pages/images/mani3.webp",
+      "image_alt": "Fall Winter Gel System",
+      "position": 3,
+      "show_in_shop": true,
+      "fall_collection": false,
+      "bestseller_position": null,
+      "search_position": null
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 4,
+    "fields": {
+      "category": 1,
+      "slug": "fall-mani-system",
+      "name": "Fall Mani System",
+      "description": "At-home manicure system with tools and essentials for nail prep and application.",
+      "price": "12.00",
+      "image": "",
+      "static_image": "pages/images/mani4.webp",
+      "image_alt": "Fall Mani System",
+      "position": 4,
+      "show_in_shop": true,
+      "fall_collection": false,
+      "bestseller_position": null,
+      "search_position": null
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 5,
+    "fields": {
+      "category": 2,
+      "slug": "ruby-crush",
+      "name": "Ruby Crush",
+      "description": "A rich ruby-red nail polish for a classic manicure, with a glossy finish on short or long nails.",
+      "shade": "Ruby red",
+      "finish": "Glossy",
+      "application": "Start with clean, dry nails. Apply a base coat and two thin coats of polish, letting each coat dry. Finish with a top coat.",
+      "price": "12.00",
+      "image": "",
+      "static_image": "pages/images/polish1.webp",
+      "image_alt": "Ruby Crush",
+      "position": 1,
+      "show_in_shop": true,
+      "fall_collection": true,
+      "bestseller_position": 5,
+      "search_position": 4
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 6,
+    "fields": {
+      "category": 2,
+      "slug": "dark-academia",
+      "name": "Dark Academia",
+      "description": "Long-lasting nail polish for a glossy manicure. Apply thin coats and finish with a top coat.",
+      "price": "12.00",
+      "image": "",
+      "static_image": "pages/images/polish2.webp",
+      "image_alt": "Dark Academia",
+      "position": 2,
+      "show_in_shop": true,
+      "fall_collection": true,
+      "bestseller_position": 6,
+      "search_position": 5
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 7,
+    "fields": {
+      "category": 2,
+      "slug": "donut-shop-nail",
+      "name": "Donut Shop Nail",
+      "description": "Long-lasting nail polish for a glossy manicure. Apply thin coats and finish with a top coat.",
+      "price": "12.00",
+      "image": "",
+      "static_image": "pages/images/polish3.webp",
+      "image_alt": "Donut Shop Nail",
+      "position": 3,
+      "show_in_shop": true,
+      "fall_collection": true,
+      "bestseller_position": 7,
+      "search_position": 6
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 8,
+    "fields": {
+      "category": 2,
+      "slug": "cloud-core",
+      "name": "Cloud Core",
+      "description": "Long-lasting nail polish for a glossy manicure. Apply thin coats and finish with a top coat.",
+      "price": "12.00",
+      "image": "",
+      "static_image": "pages/images/polish4.webp",
+      "image_alt": "Cloud Core",
+      "position": 4,
+      "show_in_shop": true,
+      "fall_collection": true,
+      "bestseller_position": 8,
+      "search_position": null
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 9,
+    "fields": {
+      "category": 3,
+      "slug": "classic-french",
+      "name": "Classic French",
+      "description": "Glue-on press-on nails for an at-home manicure. Choose the right size before applying.",
+      "price": "12.00",
+      "image": "",
+      "static_image": "pages/images/press1.webp",
+      "image_alt": "Press On 1",
+      "position": 1,
+      "show_in_shop": true,
+      "fall_collection": false,
+      "bestseller_position": null,
+      "search_position": null
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 10,
+    "fields": {
+      "category": 3,
+      "slug": "pink-perfection",
+      "name": "Pink Perfection",
+      "description": "Glue-on press-on nails for an at-home manicure. Choose the right size before applying.",
+      "price": "12.00",
+      "image": "",
+      "static_image": "pages/images/press2.webp",
+      "image_alt": "Press On 2",
+      "position": 2,
+      "show_in_shop": true,
+      "fall_collection": false,
+      "bestseller_position": null,
+      "search_position": null
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 11,
+    "fields": {
+      "category": 3,
+      "slug": "everyday-nude",
+      "name": "Everyday Nude",
+      "description": "Glue-on press-on nails for an at-home manicure. Choose the right size before applying.",
+      "price": "12.00",
+      "image": "",
+      "static_image": "pages/images/press3.webp",
+      "image_alt": "Press On 3",
+      "position": 3,
+      "show_in_shop": true,
+      "fall_collection": false,
+      "bestseller_position": null,
+      "search_position": null
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 12,
+    "fields": {
+      "category": 3,
+      "slug": "glossy-finish",
+      "name": "Glossy Finish",
+      "description": "Glue-on press-on nails for an at-home manicure. Choose the right size before applying.",
+      "price": "12.00",
+      "image": "",
+      "static_image": "pages/images/press4.webp",
+      "image_alt": "Press On 4",
+      "position": 4,
+      "show_in_shop": true,
+      "fall_collection": false,
+      "bestseller_position": null,
+      "search_position": null
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 13,
+    "fields": {
+      "category": 4,
+      "slug": "cuticle-serum",
+      "name": "Cuticle Serum",
+      "description": "Nail and cuticle care to add to your regular manicure and hand care routine.",
+      "price": "12.00",
+      "image": "",
+      "static_image": "pages/images/care1.webp",
+      "image_alt": "Care 1",
+      "position": 1,
+      "show_in_shop": true,
+      "fall_collection": false,
+      "bestseller_position": null,
+      "search_position": null
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 14,
+    "fields": {
+      "category": 4,
+      "slug": "nail-strengthener",
+      "name": "Nail Strengthener",
+      "description": "Nail and cuticle care to add to your regular manicure and hand care routine.",
+      "price": "12.00",
+      "image": "",
+      "static_image": "pages/images/care2.webp",
+      "image_alt": "Care 2",
+      "position": 2,
+      "show_in_shop": true,
+      "fall_collection": false,
+      "bestseller_position": null,
+      "search_position": null
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 15,
+    "fields": {
+      "category": 4,
+      "slug": "nail-care-kit",
+      "name": "Nail Care Kit",
+      "description": "Nail and cuticle care to add to your regular manicure and hand care routine.",
+      "price": "12.00",
+      "image": "",
+      "static_image": "pages/images/care3.webp",
+      "image_alt": "Care 3",
+      "position": 3,
+      "show_in_shop": true,
+      "fall_collection": false,
+      "bestseller_position": null,
+      "search_position": null
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 16,
+    "fields": {
+      "category": 4,
+      "slug": "hand-cream",
+      "name": "Hand Cream",
+      "description": "Nail and cuticle care to add to your regular manicure and hand care routine.",
+      "price": "12.00",
+      "image": "",
+      "static_image": "pages/images/care4.webp",
+      "image_alt": "Care 4",
+      "position": 4,
+      "show_in_shop": true,
+      "fall_collection": false,
+      "bestseller_position": null,
+      "search_position": null
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 17,
+    "fields": {
+      "category": 5,
+      "slug": "actually-dramatic",
+      "name": "Actually Dramatic",
+      "description": "Gel nail color for nail art and a glossy manicure. Use with a compatible gel system.",
+      "price": "12.00",
+      "image": "",
+      "static_image": "pages/images/gel1.webp",
+      "image_alt": "Nail Art 1",
+      "position": 1,
+      "show_in_shop": true,
+      "fall_collection": false,
+      "bestseller_position": 1,
+      "search_position": 1
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 18,
+    "fields": {
+      "category": 5,
+      "slug": "unbothered-energy",
+      "name": "Unbothered Energy",
+      "description": "Gel nail color for nail art and a glossy manicure. Use with a compatible gel system.",
+      "price": "12.00",
+      "image": "",
+      "static_image": "pages/images/gel2.webp",
+      "image_alt": "Nail Art 2",
+      "position": 2,
+      "show_in_shop": true,
+      "fall_collection": false,
+      "bestseller_position": 2,
+      "search_position": 2
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 19,
+    "fields": {
+      "category": 5,
+      "slug": "neutral-territory",
+      "name": "Neutral Territory",
+      "description": "Gel nail color for nail art and a glossy manicure. Use with a compatible gel system.",
+      "price": "12.00",
+      "image": "",
+      "static_image": "pages/images/gel3.webp",
+      "image_alt": "Nail Art 3",
+      "position": 3,
+      "show_in_shop": true,
+      "fall_collection": false,
+      "bestseller_position": 3,
+      "search_position": 3
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 20,
+    "fields": {
+      "category": 5,
+      "slug": "lowkey-perfect",
+      "name": "Lowkey Perfect",
+      "description": "Gel nail color for nail art and a glossy manicure. Use with a compatible gel system.",
+      "price": "12.00",
+      "image": "",
+      "static_image": "pages/images/gel4.webp",
+      "image_alt": "Nail Art 4",
+      "position": 4,
+      "show_in_shop": true,
+      "fall_collection": false,
+      "bestseller_position": 4,
+      "search_position": null
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 21,
+    "fields": {
+      "category": 5,
+      "slug": "best-seller-collection",
+      "name": "Best Seller Collection",
+      "description": "Gel nail color for nail art and a glossy manicure. Use with a compatible gel system.",
+      "price": "12.00",
+      "image": "",
+      "static_image": "pages/images/gel1.webp",
+      "image_alt": "Nail Polish",
+      "position": 13,
+      "show_in_shop": false,
+      "fall_collection": false,
+      "bestseller_position": 9,
+      "search_position": null
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 22,
+    "fields": {
+      "category": 5,
+      "slug": "best-seller-nail-polish",
+      "name": "Best Seller Nail Polish",
+      "description": "Gel nail color for nail art and a glossy manicure. Use with a compatible gel system.",
+      "price": "12.00",
+      "image": "",
+      "static_image": "pages/images/gel2.webp",
+      "image_alt": "Nail Polish",
+      "position": 14,
+      "show_in_shop": false,
+      "fall_collection": false,
+      "bestseller_position": 10,
+      "search_position": null
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 23,
+    "fields": {
+      "category": 5,
+      "slug": "full-winter-gel-system",
+      "name": "Full Winter Gel System",
+      "description": "Gel nail color for nail art and a glossy manicure. Use with a compatible gel system.",
+      "price": "12.00",
+      "image": "",
+      "static_image": "pages/images/gel3.webp",
+      "image_alt": "Nail Polish",
+      "position": 15,
+      "show_in_shop": false,
+      "fall_collection": false,
+      "bestseller_position": 11,
+      "search_position": null
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 24,
+    "fields": {
+      "category": 5,
+      "slug": "fall-nail-system",
+      "name": "Fall Nail System",
+      "description": "Gel nail color for nail art and a glossy manicure. Use with a compatible gel system.",
+      "price": "12.00",
+      "image": "",
+      "static_image": "pages/images/gel4.webp",
+      "image_alt": "Nail Polish",
+      "position": 16,
+      "show_in_shop": false,
+      "fall_collection": false,
+      "bestseller_position": 12,
+      "search_position": null
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 25,
+    "fields": {
+      "category": 2,
+      "slug": "long-lasting-polish",
+      "name": "Long Lasting Polish",
+      "description": "Long-lasting nail polish for a glossy manicure. Apply thin coats and finish with a top coat.",
+      "price": "12.00",
+      "image": "",
+      "static_image": "pages/images/polish1.webp",
+      "image_alt": "Nail Polish",
+      "position": 17,
+      "show_in_shop": false,
+      "fall_collection": false,
+      "bestseller_position": 13,
+      "search_position": null
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 26,
+    "fields": {
+      "category": 2,
+      "slug": "everyday-nail-art",
+      "name": "Everyday Nail Art",
+      "description": "Long-lasting nail polish for a glossy manicure. Apply thin coats and finish with a top coat.",
+      "price": "12.00",
+      "image": "",
+      "static_image": "pages/images/polish2.webp",
+      "image_alt": "Nail Polish",
+      "position": 18,
+      "show_in_shop": false,
+      "fall_collection": false,
+      "bestseller_position": 14,
+      "search_position": null
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 27,
+    "fields": {
+      "category": 2,
+      "slug": "professional-nail-care",
+      "name": "Professional Nail Care",
+      "description": "Long-lasting nail polish for a glossy manicure. Apply thin coats and finish with a top coat.",
+      "price": "12.00",
+      "image": "",
+      "static_image": "pages/images/polish3.webp",
+      "image_alt": "Nail Polish",
+      "position": 19,
+      "show_in_shop": false,
+      "fall_collection": false,
+      "bestseller_position": 15,
+      "search_position": null
+    }
+  },
+  {
+    "model": "shop.product",
+    "pk": 28,
+    "fields": {
+      "category": 2,
+      "slug": "best-nail-essentials",
+      "name": "Best Nail Essentials",
+      "description": "Long-lasting nail polish for a glossy manicure. Apply thin coats and finish with a top coat.",
+      "price": "12.00",
+      "image": "",
+      "static_image": "pages/images/polish4.webp",
+      "image_alt": "Nail Polish",
+      "position": 20,
+      "show_in_shop": false,
+      "fall_collection": false,
+      "bestseller_position": 16,
+      "search_position": null
+    }
+  }
+]

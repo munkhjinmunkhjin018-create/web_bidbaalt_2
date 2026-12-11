@@ -1,0 +1,75 @@
+{% extends 'pages/base.html' %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block page_styles %}{% include 'shop/product_detail_styles.html' %}{% endblock %}
+{% block content %}
+<main class="detail-page{% if product.slug == 'ruby-crush' %} detail-page--ruby{% endif %}">
+    <nav class="detail-breadcrumb" aria-label="Breadcrumb">
+        <a href="{% url 'shop' %}">Shop</a>
+        <span aria-hidden="true">/</span>
+        <a href="{% url 'shop:category' product.category.slug %}">{{ product.category.name }}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ product.name }}</span>
+    </nav>
+    <article class="product-detail">
+        <div class="detail-photo">{% include 'shop/product_image.html' %}</div>
+        <div class="detail-info">
+            <div class="detail-heading">
+                <h1>{{ product.name }}</h1>
+                <div class="detail-price-row">
+                    <p class="detail-price">${{ product.price|floatformat:2 }}</p>
+                    <p class="detail-stock{% if not product.stock %} detail-stock--empty{% endif %}">
+                        {% if product.stock %}{{ product.stock }} in stock{% else %}Out of stock{% endif %}
+                    </p>
+                </div>
+            </div>
+            <p class="detail-description">{{ product.description|linebreaksbr }}</p>
+            {% if product.shade or product.finish %}
+                <dl class="detail-specs">
+                    {% if product.shade %}
+                        <div>
+                            <dt>Shade</dt>
+                            <dd>
+                                {% if product.slug == 'ruby-crush' and product.shade == 'Ruby red' %}
+                                    <span class="detail-swatch" aria-hidden="true"></span>
+                                {% endif %}
+                                {{ product.shade }}
+                            </dd>
+                        </div>
+                    {% endif %}
+                    {% if product.finish %}
+                        <div><dt>Finish</dt><dd>{{ product.finish }}</dd></div>
+                    {% endif %}
+                </dl>
+            {% endif %}
+            <div class="detail-actions">
+                {% include 'shop/add_to_bag.html' with show_quantity=True %}
+                {% include 'shop/wishlist_button.html' %}
+            </div>
+            {% if product.application %}
+                <details class="detail-application" open>
+                    <summary>How to apply</summary>
+                    <p>{{ product.application|linebreaksbr }}</p>
+                </details>
+            {% endif %}
+        </div>
+    </article>
+    {% if recommendations or recommendation_error %}
+        <section class="detail-related" aria-labelledby="recommendation-title">
+            <h2 id="recommendation-title">YOU MAY ALSO LIKE</h2>
+            {% if recommendation_error %}
+                <p>Recommendations are temporarily unavailable.</p>
+            {% else %}
+                <div class="detail-related-grid">
+                    {% for product in recommendations %}
+                        <article class="detail-related-card">
+                            {% include 'shop/product_card_image.html' %}
+                            <p>{% include 'shop/product_name.html' %}</p>
+                            <p class="detail-related-price">${{ product.price|floatformat:2 }}</p>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </section>
+    {% endif %}
+</main>
+{% endblock %}

@@ -1,0 +1,150 @@
+.product-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.product-link:hover {
+    text-decoration: underline;
+}
+
+.add-to-bag {
+    margin: 0;
+}
+
+.bestseller-product .add-to-bag {
+    margin-top: auto;
+}
+
+.site-messages {
+    display: flex;
+    gap: 10px 20px;
+    flex-wrap: wrap;
+    padding: 12px 5%;
+    background: #f5e7ea;
+}
+
+.site-messages a,
+.shop-panel a {
+    color: #344d3d;
+}
+
+.shop-panel {
+    width: min(100%, 760px);
+    margin: auto;
+    padding: 30px 5%;
+    overflow-wrap: anywhere;
+}
+
+.shop-panel h1,
+.shop-panel p {
+    margin-bottom: 12px;
+}
+
+.shop-panel button {
+    padding: 9px 15px;
+    border: 1px solid #344d3d;
+    border-radius: 25px;
+    background: white;
+    color: #344d3d;
+    cursor: pointer;
+}
+
+.shop-panel button:hover {
+    background: #344d3d;
+    color: white;
+}
+
+.shop-form {
+    margin: 18px 0;
+}
+
+.shop-form p > label {
+    display: block;
+}
+
+.shop-form input:not([type="checkbox"]),
+.shop-form textarea,
+.shop-form select {
+    max-width: 100%;
+    padding: 7px;
+}
+
+.shop-form .errorlist,
+.shop-form .helptext ul {
+    padding-left: 20px;
+}
+
+.shop-form .errorlist {
+    color: #99213b;
+}
+
+.manage-list {
+    margin: 20px 0;
+    list-style: none;
+}
+
+.manage-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: 12px;
+}
+
+.wishlist-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    display: grid;
+    gap: 12px;
+}
+
+.wishlist-remove {
+    margin-top: 8px;
+}
+
+.product-card-image {
+    position: relative;
+    width: min(100%, 230px);
+}
+
+.fall-item .product-card-image {
+    width: 100%;
+}
+
+.best-item .product-card-image {
+    max-width: 190px;
+}
+
+.search-product .product-card-image {
+    max-width: 180px;
+}
+
+.product-card-image > a,
+.product-card-image img {
+    display: block;
+}
+
+.product-card-image .favorite-control {
+    position: absolute;
+    inset: 6px 6px auto auto;
+}
+
+.favorite-control > button {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid #eccad7;
+    border-radius: 50%;
+    background: white;
+    color: #9b315c;
+    font: 24px/1 Arial, sans-serif;
+    cursor: pointer;
+}
+
+.favorite-control > button:hover,
+.favorite-control > button[aria-pressed="true"] {
+    background: #fbe5ee;
+    color: #9b315c;
+}

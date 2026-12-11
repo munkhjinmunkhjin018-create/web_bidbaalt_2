@@ -1,0 +1,14 @@
+<form method="post" action="{% url 'shop:change_bag' product.pk %}" class="add-to-bag">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ return_path|default:request.get_full_path }}">
+    {% if product.stock %}
+        {% if show_quantity %}
+            <label for="product-quantity">Quantity</label>
+            <input type="number" name="quantity" id="product-quantity" min="1" max="{{ max_quantity }}" value="1" required>
+            <input type="hidden" name="mode" value="add">
+        {% endif %}
+        <button type="submit">{{ bag_label|default:'ADD TO BAG' }} - ${{ product.price|floatformat:'-2' }}</button>
+    {% else %}
+        <button type="button" disabled>OUT OF STOCK</button>
+    {% endif %}
+</form>

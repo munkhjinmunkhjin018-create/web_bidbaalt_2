@@ -1,177 +1,24 @@
-
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Olive & June | Shop All</title>
-    <link rel="stylesheet" href="{% static 'pages/style.css' %}">
-</head>
-<body>
-
-    {% include 'pages/header.html' %}
-
-    <main class="shop-page">
-
-        <!-- THE SYSTEMS -->
-        <section class="shop-category" id="systems">
-            <h2>THE SYSTEMS</h2>
-
+{% extends 'pages/base.html' %}
+{% block title %}Shop All{% endblock %}
+{% block content %}
+<main class="shop-page">
+    {% for category in categories %}
+        <section class="shop-category" id="{{ category.slug }}">
+            <h2><a class="product-link" href="{% url 'shop:category' category.slug %}">{{ category.name }}</a></h2>
             <div class="shop-grid">
-                <div class="shop-item">
-                    <img src="{% static 'pages/images/mani_system.webp' %}" alt="Dip Mani System">
-                    <p>Dip Mani Essential System</p>
-                    <button type="button">ADD TO BAG - $100</button>
-                </div>
-
-                <div class="shop-item">
-                    <img src="{% static 'pages/images/mani2.webp' %}" alt="Bonus Fall Mani System">
-                    <p>Bonus Fall Mani System</p>
-                    <button type="button">ADD TO BAG - $12</button>
-                </div>
-
-                <div class="shop-item">
-                    <img src="{% static 'pages/images/mani3.webp' %}" alt="Fall Winter Gel System">
-                    <p>Fall/Winter Gel System</p>
-                    <button type="button">ADD TO BAG - $12</button>
-                </div>
-
-                <div class="shop-item">
-                    <img src="{% static 'pages/images/mani4.webp' %}" alt="Fall Mani System">
-                    <p>Fall Mani System</p>
-                    <button type="button">ADD TO BAG - $12</button>
-                </div>
+                {% for product in category.products.all %}
+                    <div class="shop-item">
+                        {% include 'shop/product_card_image.html' %}
+                        <p>{% include 'shop/product_name.html' %}</p>
+                        {% include 'shop/add_to_bag.html' %}
+                    </div>
+                {% empty %}
+                    <p>No products in this category yet.</p>
+                {% endfor %}
             </div>
         </section>
-
-        <!-- LONG LASTING POLISH -->
-        <section class="shop-category" id="polish">
-            <h2>LONG LASTING POLISH</h2>
-
-            <div class="shop-grid">
-                <div class="shop-item">
-                    <img src="{% static 'pages/images/polish1.webp' %}" alt="Ruby Crush">
-                    <p>Ruby Crush</p>
-                    <button type="button">ADD TO BAG - $12</button>
-                </div>
-
-                <div class="shop-item">
-                    <img src="{% static 'pages/images/polish2.webp' %}" alt="Dark Academia">
-                    <p>Dark Academia</p>
-                    <button type="button">ADD TO BAG - $12</button>
-                </div>
-
-                <div class="shop-item">
-                    <img src="{% static 'pages/images/polish3.webp' %}" alt="Donut Shop Nail">
-                    <p>Donut Shop Nail</p>
-                    <button type="button">ADD TO BAG - $12</button>
-                </div>
-
-                <div class="shop-item">
-                    <img src="{% static 'pages/images/polish4.webp' %}" alt="Cloud Core">
-                    <p>Cloud Core</p>
-                    <button type="button">ADD TO BAG - $12</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- GLUE PRESS-ON MANIS -->
-        <section class="shop-category" id="pressons">
-            <h2>GLUE PRESS-ON MANIS</h2>
-
-            <div class="shop-grid">
-                <div class="shop-item">
-                    <img src="{% static 'pages/images/press1.webp' %}" alt="Press On 1">
-                    <p>Classic French</p>
-                    <button type="button">ADD TO BAG - $12</button>
-                </div>
-
-                <div class="shop-item">
-                    <img src="{% static 'pages/images/press2.webp' %}" alt="Press On 2">
-                    <p>Pink Perfection</p>
-                    <button type="button">ADD TO BAG - $12</button>
-                </div>
-
-                <div class="shop-item">
-                    <img src="{% static 'pages/images/press3.webp' %}" alt="Press On 3">
-                    <p>Everyday Nude</p>
-                    <button type="button">ADD TO BAG - $12</button>
-                </div>
-
-                <div class="shop-item">
-                    <img src="{% static 'pages/images/press4.webp' %}" alt="Press On 4">
-                    <p>Glossy Finish</p>
-                    <button type="button">ADD TO BAG - $12</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- CARE & ESSENTIALS -->
-        <section class="shop-category" id="care">
-            <h2>CARE & ESSENTIALS</h2>
-
-            <div class="shop-grid">
-                <div class="shop-item">
-                    <img src="{% static 'pages/images/care1.webp' %}" alt="Care 1">
-                    <p>Cuticle Serum</p>
-                    <button type="button">ADD TO BAG - $12</button>
-                </div>
-
-                <div class="shop-item">
-                    <img src="{% static 'pages/images/care2.webp' %}" alt="Care 2">
-                    <p>Nail Strengthener</p>
-                    <button type="button">ADD TO BAG - $12</button>
-                </div>
-
-                <div class="shop-item">
-                    <img src="{% static 'pages/images/care3.webp' %}" alt="Care 3">
-                    <p>Nail Care Kit</p>
-                    <button type="button">ADD TO BAG - $12</button>
-                </div>
-
-                <div class="shop-item">
-                    <img src="{% static 'pages/images/care4.webp' %}" alt="Care 4">
-                    <p>Hand Cream</p>
-                    <button type="button">ADD TO BAG - $12</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- NAIL ART -->
-        <section class="shop-category" id="nailart">
-            <h2>NAIL ART</h2>
-
-            <div class="shop-grid">
-                <div class="shop-item">
-                    <img src="{% static 'pages/images/gel1.webp' %}" alt="Nail Art 1">
-                    <p>Actually Dramatic</p>
-                    <button type="button">ADD TO BAG - $12</button>
-                </div>
-
-                <div class="shop-item">
-                    <img src="{% static 'pages/images/gel2.webp' %}" alt="Nail Art 2">
-                    <p>Unbothered Energy</p>
-                    <button type="button">ADD TO BAG - $12</button>
-                </div>
-
-                <div class="shop-item">
-                    <img src="{% static 'pages/images/gel3.webp' %}" alt="Nail Art 3">
-                    <p>Neutral Territory</p>
-                    <button type="button">ADD TO BAG - $12</button>
-                </div>
-
-                <div class="shop-item">
-                    <img src="{% static 'pages/images/gel4.webp' %}" alt="Nail Art 4">
-                    <p>Lowkey Perfect</p>
-                    <button type="button">ADD TO BAG - $12</button>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    {% include 'pages/footer.html' %}
-
-</body>
-</html>
+    {% empty %}
+        <p>No categories yet.</p>
+    {% endfor %}
+</main>
+{% endblock %}

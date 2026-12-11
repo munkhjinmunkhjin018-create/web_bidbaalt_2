@@ -1,0 +1,42 @@
+{% extends 'pages/account_layout.html' %}
+{% block title %}Orders{% endblock %}
+{% block account_content %}
+<h1>Orders</h1>
+<div class="account-orders">
+    {% for order in orders %}
+        <article class="account-card order-card" aria-labelledby="order-{{ order.pk }}">
+            <header class="order-heading">
+                <div>
+                    <h2 id="order-{{ order.pk }}">Order #{{ order.pk }}</h2>
+                    <time datetime="{{ order.created_at|date:'c' }}">{{ order.created_at|date:"M j, Y" }}</time>
+                </div>
+                <span class="order-status order-status--{{ order.status }}">{{ order.get_status_display }}</span>
+            </header>
+            <ul class="order-items">
+                {% for item in order.items.all %}
+                    <li>
+                        <div class="order-item-name">
+                            {% if item.product %}
+                                {% include 'shop/product_image.html' with product=item.product %}
+                            {% endif %}
+                            <div><strong>{{ item.name }}</strong><small>Quantity {{ item.quantity }}</small></div>
+                        </div>
+                        <span>${{ item.subtotal|floatformat:2 }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+            <div class="order-total">
+                <span>Total</span><strong>${{ order.total|floatformat:2 }}</strong>
+            </div>
+            {% if order.payment_method %}
+                <p class="order-payment">{{ order.get_payment_status_display }}</p>
+            {% endif %}
+        </article>
+    {% empty %}
+        <section class="account-card account-empty">
+            <h2>You have no orders yet.</h2>
+            <a class="account-button" href="{% url 'shop' %}">Shop all</a>
+        </section>
+    {% endfor %}
+</div>
+{% endblock %}

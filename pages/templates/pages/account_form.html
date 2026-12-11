@@ -1,0 +1,17 @@
+{% extends 'pages/base.html' %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<main class="shop-page shop-panel">
+    <h1>{{ heading }}</h1>
+    <form method="post" class="shop-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">{% if registering %}Create account{% else %}Save{% endif %}</button>
+    </form>
+    {% if registering %}
+        <p>Already have an account? <a href="{% url 'login' %}">Sign in</a></p>
+    {% else %}
+        <a href="{% url 'profile' %}">Back to profile</a>
+    {% endif %}
+</main>
+{% endblock %}

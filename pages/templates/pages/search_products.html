@@ -1,0 +1,9 @@
+{% for product in products %}
+    <div class="search-product">
+        {% include 'shop/product_card_image.html' %}
+        <p>{% include 'shop/product_name.html' %}</p>
+        {% include 'shop/add_to_bag.html' %}
+    </div>
+{% empty %}
+    <p>No products found{% if query %} for “{{ query }}”{% endif %}.</p>
+{% endfor %}

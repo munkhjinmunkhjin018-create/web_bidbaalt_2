@@ -1,0 +1,58 @@
+{% extends 'pages/base.html' %}
+{% block title %}Checkout{% endblock %}
+{% block page_styles %}{% include 'shop/checkout_styles.html' %}{% endblock %}
+{% block content %}
+<main class="checkout-page">
+    <div class="checkout-heading">
+        <h1>Checkout</h1>
+        <a href="{% url 'shop:bag' %}">Back to bag</a>
+    </div>
+    <div class="checkout-layout">
+        <form method="post" class="checkout-form">
+            {% csrf_token %}
+            {{ form.token }}
+            {{ form.token.errors }}
+            {{ form.non_field_errors }}
+            <section class="checkout-card" aria-labelledby="delivery-title">
+                <h2 id="delivery-title">Delivery details</h2>
+                <div class="checkout-fields">
+                    {% for field in form.visible_fields %}
+                        <div class="checkout-field checkout-field-{{ field.name }}">
+                            {{ field.label_tag }}
+                            {{ field }}
+                            {{ field.errors }}
+                        </div>
+                    {% endfor %}
+                </div>
+            </section>
+            <section class="checkout-card checkout-payment" aria-labelledby="payment-title">
+                <h2 id="payment-title">Demo payment</h2>
+                <p>This is a demo order. You won’t be charged.</p>
+            </section>
+            <button class="checkout-submit" type="submit">
+                <span>Place order</span> <span>${{ total|floatformat:2 }}</span>
+            </button>
+        </form>
+        <section class="checkout-card checkout-summary" aria-labelledby="summary-title">
+            <h2 id="summary-title">Order summary</h2>
+            <ul>
+                {% for item in items %}
+                    <li>
+                        {% include 'shop/product_image.html' with product=item.product %}
+                        <div>
+                            {% include 'shop/product_name.html' with product=item.product %}
+                            <small>{{ item.quantity }} × ${{ item.product.price|floatformat:2 }}</small>
+                        </div>
+                        <strong>${{ item.subtotal|floatformat:2 }}</strong>
+                    </li>
+                {% endfor %}
+            </ul>
+            <dl class="checkout-totals">
+                <div><dt>Subtotal</dt><dd>${{ subtotal|floatformat:2 }}</dd></div>
+                <div><dt>Shipping</dt><dd>${{ shipping|floatformat:2 }}</dd></div>
+                <div class="checkout-total"><dt>Total</dt><dd><strong>USD ${{ total|floatformat:2 }}</strong></dd></div>
+            </dl>
+        </section>
+    </div>
+</main>
+{% endblock %}

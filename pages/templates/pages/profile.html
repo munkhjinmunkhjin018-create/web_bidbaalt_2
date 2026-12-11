@@ -1,106 +1,47 @@
-
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Olive & June | Profile</title>
-    <link rel="stylesheet" href="{% static 'pages/style.css' %}">
-</head>
-<body class="profile-body">
-
-    <main class="profile-page">
-
-        <!-- ЗҮҮН ЦЭС -->
-        <aside class="profile-sidebar">
-
-            <a href="{% url 'home' %}" class="profile-logo">
-                <img src="{% static 'pages/logo/home_logo.avif' %}" alt="Olive & June">
-            </a>
-
-            <nav class="profile-menu">
-                <a href="#orders">Orders</a>
-                <a href="{% url 'profile' %}" class="selected">Profile</a>
-                <a href="{% url 'shop' %}">Shop</a>
-                <a href="#club">The Olive You Club</a>
-            </nav>
-
-        </aside>
-
-        <!-- БАРУУН ХЭСЭГ -->
-        <section class="profile-content">
-
-            <div class="profile-section">
-                <div class="profile-heading">
-                    <h3>User Name</h3>
-                    <button type="button" onclick="editProfile()">Edit</button>
-                </div>
-
-                <div class="profile-field">
-                    <span id="profile-email">Email</span>
-                </div>
+{% extends 'pages/account_layout.html' %}
+{% block title %}Profile{% endblock %}
+{% block account_content %}
+<h1>Profile</h1>
+{% if user.is_authenticated %}
+    <div class="account-profile">
+        <section class="account-card account-setting" aria-labelledby="account-details">
+            <div>
+                <h2 id="account-details">Account details</h2>
+                <p><strong>{{ user.get_username }}</strong></p>
+                <p>{{ user.email|default:'No email added' }}</p>
             </div>
-
-            <div class="profile-section">
-                <div class="profile-heading">
-                    <h3>Address</h3>
-                    <button type="button" onclick="addAddress()">Add</button>
-                </div>
-
-                <div class="profile-field address-field">
-                    <span>♧ &nbsp; <span id="address-text">No Address</span></span>
-                </div>
-            </div>
-
-            <div class="profile-section">
-                <div class="profile-heading">
-                    <h3>Marketing preferences</h3>
-                    <button type="button" onclick="alert('Marketing preferences')">Add</button>
-                </div>
-
-                <div class="profile-field marketing-field">
-                    <span>✉ &nbsp; Email</span>
-
-                    <label class="profile-switch">
-                        <input type="checkbox" checked>
-                        <span class="profile-slider"></span>
-                    </label>
-                </div>
-            </div>
-
-            <div class="profile-actions">
-                <button type="button" class="signout-btn" onclick="signOut()">Sign out</button>
-                <a href="{% url 'home' %}">Sign out of all device</a>
-            </div>
-
+            <a class="account-button" href="{% url 'edit_profile' %}">Edit</a>
         </section>
-
-        <!-- ХААХ ТОВЧ -->
-        <a href="{% url 'home' %}" class="profile-close" aria-label="Close">
-            <img src="{% static 'pages/logo/cancel.png' %}" alt="Close">
-        </a>
-    </main>
-
-    <script>
-        function editProfile() {
-            let email = prompt("Enter your email:");
-            if (email) {
-                document.getElementById("profile-email").textContent = email;
-            }
-        }
-
-        function addAddress() {
-            let address = prompt("Enter your address:");
-            if (address) {
-                document.getElementById("address-text").textContent = address;
-            }
-        }
-
-        function signOut() {
-            window.location.href = "{% url 'home' %}";
-        }
-    </script>
-
-</body>
-</html>
+        <section class="account-card account-setting" aria-labelledby="account-address">
+            <div>
+                <h2 id="account-address">Address</h2>
+                <p>{{ customer_profile.address|default:'No address added' }}</p>
+            </div>
+            <a class="account-button" href="{% url 'edit_profile' %}#id_address">
+                {% if customer_profile.address %}Edit{% else %}Add{% endif %}
+            </a>
+        </section>
+        <section class="account-card account-setting" aria-labelledby="account-marketing">
+            <div>
+                <h2 id="account-marketing">Marketing preferences</h2>
+                <p>Email updates <span class="account-preference{% if customer_profile.marketing_email %} is-enabled{% endif %}">
+                    {% if customer_profile.marketing_email %}On{% else %}Off{% endif %}
+                </span></p>
+            </div>
+            <a class="account-button" href="{% url 'edit_profile' %}#id_marketing_email">Edit</a>
+        </section>
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="account-button">Sign out</button>
+        </form>
+    </div>
+{% else %}
+    <section class="account-card account-empty">
+        <h2>Sign in to view your account.</h2>
+        <div class="account-links">
+            <a class="account-button" href="{% url 'login' %}">Sign in</a>
+            <a href="{% url 'register' %}">Create account</a>
+        </div>
+    </section>
+{% endif %}
+{% endblock %}

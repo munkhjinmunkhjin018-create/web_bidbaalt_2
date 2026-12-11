@@ -1,17 +1,7 @@
-
+{% extends 'pages/base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Olive & June | Home</title>
-    <link rel="stylesheet" href="{% static 'pages/style.css' %}">
-</head>
-<body>
-
-    {% include 'pages/header.html' %}
-
+{% block title %}Home{% endblock %}
+{% block content %}
     <main>
 
         <!-- HERO -->
@@ -42,25 +32,12 @@
             <h2>FALL IN THE WILD</h2>
 
             <div class="fall-grid">
-                <div class="fall-item">
-                    <img src="{% static 'pages/images/polish1.webp' %}" alt="Ruby Crush">
-                    <p>Ruby crush</p>
-                </div>
-
-                <div class="fall-item">
-                    <img src="{% static 'pages/images/polish2.webp' %}" alt="Darj Academia">
-                    <p>Darj academia</p>
-                </div>
-
-                <div class="fall-item">
-                    <img src="{% static 'pages/images/polish3.webp' %}" alt="Donut Shop Nail">
-                    <p>Donut shop nail</p>
-                </div>
-
-                <div class="fall-item">
-                    <img src="{% static 'pages/images/polish4.webp' %}" alt="Cloud Core">
-                    <p>Cloud core</p>
-                </div>
+                {% for product in fall_products %}
+                    <div class="fall-item">
+                        {% include 'shop/product_card_image.html' %}
+                        <p>{% include 'shop/product_name.html' with display_name=product.name|lower|capfirst %}</p>
+                    </div>
+                {% endfor %}
             </div>
         </section>
 
@@ -69,29 +46,13 @@
             <h2>BEST SELLER</h2>
 
             <div class="bestseller-grid">
-                <div class="best-item">
-                    <img src="{% static 'pages/images/gel1.webp' %}" alt="Actually Dramatic">
-                    <p>Actually Dramatic</p>
-                    <button type="button">ADD TO BAG - $12</button>
-                </div>
-
-                <div class="best-item">
-                    <img src="{% static 'pages/images/gel2.webp' %}" alt="Unbothered Energy">
-                    <p>Unbothered Energy</p>
-                    <button type="button">ADD TO BAG - $12</button>
-                </div>
-
-                <div class="best-item">
-                    <img src="{% static 'pages/images/gel3.webp' %}" alt="Neutral Territory">
-                    <p>Neutral Territory</p>
-                    <button type="button">ADD TO BAG - $12</button>
-                </div>
-
-                <div class="best-item">
-                    <img src="{% static 'pages/images/gel4.webp' %}" alt="Lowkey Perfect">
-                    <p>Lowkey Perfect</p>
-                    <button type="button">ADD TO BAG - $12</button>
-                </div>
+                {% for product in bestsellers %}
+                    <div class="best-item">
+                        {% include 'shop/product_card_image.html' %}
+                        <p>{% include 'shop/product_name.html' %}</p>
+                        {% include 'shop/add_to_bag.html' %}
+                    </div>
+                {% endfor %}
             </div>
         </section>
 
@@ -135,8 +96,4 @@
         </section>
 
     </main>
-
-    {% include 'pages/footer.html' %}
-
-</body>
-</html>
+{% endblock %}

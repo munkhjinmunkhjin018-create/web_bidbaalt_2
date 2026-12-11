@@ -1,124 +1,18 @@
-
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Olive & June | Best Seller</title>
-    <link rel="stylesheet" href="{% static 'pages/style.css' %}">
-</head>
-<body>
-
-    {% include 'pages/header.html' %}
-
-    <main class="bestseller-page">
-
-        <h2>TRENDING NOW BEST SELLER</h2>
-
-        <div class="bestseller-products">
-
+{% extends 'pages/base.html' %}
+{% block title %}Best Seller{% endblock %}
+{% block content %}
+<main class="bestseller-page">
+    <h2>TRENDING NOW BEST SELLER</h2>
+    <div class="bestseller-products">
+        {% for product in products %}
             <div class="bestseller-product">
-                <img src="{% static 'pages/images/gel1.webp' %}" alt="Actually Dramatic">
-                <p>Actually Dramatic</p>
-                <button type="button">ADD TO BAG - $12</button>
+                {% include 'shop/product_card_image.html' %}
+                <p>{% include 'shop/product_name.html' %}</p>
+                {% include 'shop/add_to_bag.html' %}
             </div>
-
-            <div class="bestseller-product">
-                <img src="{% static 'pages/images/gel2.webp' %}" alt="Unbothered Energy">
-                <p>Unbothered Energy</p>
-                <button type="button">ADD TO BAG - $12</button>
-            </div>
-
-            <div class="bestseller-product">
-                <img src="{% static 'pages/images/gel3.webp' %}" alt="Neutral Territory">
-                <p>Neutral Territory</p>
-                <button type="button">ADD TO BAG - $12</button>
-            </div>
-
-            <div class="bestseller-product">
-                <img src="{% static 'pages/images/gel4.webp' %}" alt="Lowkey Perfect">
-                <p>Lowkey Perfect</p>
-                <button type="button">ADD TO BAG - $12</button>
-            </div>
-
-            <div class="bestseller-product">
-                <img src="{% static 'pages/images/polish1.webp' %}" alt="Ruby Crush">
-                <p>Ruby Crush</p>
-                <button type="button">ADD TO BAG - $12</button>
-            </div>
-
-            <div class="bestseller-product">
-                <img src="{% static 'pages/images/polish2.webp' %}" alt="Dark Academia">
-                <p>Dark Academia</p>
-                <button type="button">ADD TO BAG - $12</button>
-            </div>
-
-            <div class="bestseller-product">
-                <img src="{% static 'pages/images/polish3.webp' %}" alt="Donut Shop Nail">
-                <p>Donut Shop Nail</p>
-                <button type="button">ADD TO BAG - $12</button>
-            </div>
-
-            <div class="bestseller-product">
-                <img src="{% static 'pages/images/polish4.webp' %}" alt="Cloud Core">
-                <p>Cloud Core</p>
-                <button type="button">ADD TO BAG - $12</button>
-            </div>
-
-            <div class="bestseller-product">
-                <img src="{% static 'pages/images/gel1.webp' %}" alt="Nail Polish">
-                <p>Best Seller Collection</p>
-                <button type="button">ADD TO BAG - $12</button>
-            </div>
-
-            <div class="bestseller-product">
-                <img src="{% static 'pages/images/gel2.webp' %}" alt="Nail Polish">
-                <p>Best Seller Nail Polish</p>
-                <button type="button">ADD TO BAG - $12</button>
-            </div>
-
-            <div class="bestseller-product">
-                <img src="{% static 'pages/images/gel3.webp' %}" alt="Nail Polish">
-                <p>Full Winter Gel System</p>
-                <button type="button">ADD TO BAG - $12</button>
-            </div>
-
-            <div class="bestseller-product">
-                <img src="{% static 'pages/images/gel4.webp' %}" alt="Nail Polish">
-                <p>Fall Nail System</p>
-                <button type="button">ADD TO BAG - $12</button>
-            </div>
-
-            <div class="bestseller-product">
-                <img src="{% static 'pages/images/polish1.webp' %}" alt="Nail Polish">
-                <p>Long Lasting Polish</p>
-                <button type="button">ADD TO BAG - $12</button>
-            </div>
-
-            <div class="bestseller-product">
-                <img src="{% static 'pages/images/polish2.webp' %}" alt="Nail Polish">
-                <p>Everyday Nail Art</p>
-                <button type="button">ADD TO BAG - $12</button>
-            </div>
-
-            <div class="bestseller-product">
-                <img src="{% static 'pages/images/polish3.webp' %}" alt="Nail Polish">
-                <p>Professional Nail Care</p>
-                <button type="button">ADD TO BAG - $12</button>
-            </div>
-
-            <div class="bestseller-product">
-                <img src="{% static 'pages/images/polish4.webp' %}" alt="Nail Polish">
-                <p>Best Nail Essentials</p>
-                <button type="button">ADD TO BAG - $12</button>
-            </div>
-
-        </div>
-
-    </main>
-
-    {% include 'pages/footer.html' %}
-
-</body>
-</html>
+        {% empty %}
+            <p>No best sellers yet.</p>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}

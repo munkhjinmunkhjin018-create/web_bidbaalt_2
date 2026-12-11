@@ -1,0 +1,9 @@
+<div data-bag-count="{{ bag_count }}">
+    {% if messages %}
+        <div class="bag-feedback" role="status">
+            {% for message in messages %}<p>{{ message }}</p>{% endfor %}
+        </div>
+    {% endif %}
+    {% url 'shop:bag_drawer' as drawer_url %}
+    {% include 'shop/bag_lines.html' with return_to=drawer_url %}
+</div>

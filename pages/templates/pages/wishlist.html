@@ -1,55 +1,26 @@
-
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Olive & June | Wishlist</title>
-    <link rel="stylesheet" href="{% static 'pages/style.css' %}">
-</head>
-<body>
-
-    {% include 'pages/header.html' %}
-
-    <main class="wishlist-page">
-
-        <h1>WISHLIST</h1>
-
-        <div class="wishlist-options">
-            <span>♡ &nbsp; FAVORITES</span>
-            <span>♡ &nbsp; SAVED ITEMS</span>
-            <span>♡ &nbsp; SHOP MY WISHLIST</span>
-        </div>
-
-        <div class="wishlist-grid">
-
+{% extends 'pages/base.html' %}
+{% block title %}Wishlist{% endblock %}
+{% block content %}
+<main class="wishlist-page">
+    <h1>WISHLIST</h1>
+    <div class="wishlist-grid">
+        {% for product in products %}
             <div class="wishlist-item">
-                <img src="{% static 'pages/images/polish1.webp' %}" alt="Nail Essentials">
-                <h3>My Nail Essentials</h3>
-                <p>System</p>
-                <button type="button">BUY - $100</button>
+                <a href="{% url 'shop:product' product.pk %}">{% include 'shop/product_image.html' %}</a>
+                <h3>{% include 'shop/product_name.html' %}</h3>
+                <p>{{ product.category.name }}</p>
+                {% include 'shop/add_to_bag.html' with bag_label='BUY' %}
+                <form method="post" action="{% url 'shop:toggle_wishlist' product.pk %}" class="wishlist-remove">
+                    {% csrf_token %}
+                    <button type="submit" name="action" value="remove">Remove</button>
+                </form>
             </div>
-
-            <div class="wishlist-item">
-                <img src="{% static 'pages/images/polish2.webp' %}" alt="Nail Polish">
-                <h3>Best Nail Polish</h3>
-                <p>System</p>
-                <button type="button">BUY - $12</button>
+        {% empty %}
+            <div class="wishlist-empty">
+                <p>Tap the heart on any product to save it here.</p>
+                <a href="{% url 'shop' %}">Browse products</a>
             </div>
-
-            <div class="wishlist-item">
-                <img src="{% static 'pages/images/gel3.webp' %}" alt="Gel System">
-                <h3>Fall/Winter Gel</h3>
-                <p>System</p>
-                <button type="button">BUY - $12</button>
-            </div>
-
-        </div>
-
-    </main>
-
-    {% include 'pages/footer.html' %}
-
-</body>
-</html>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}

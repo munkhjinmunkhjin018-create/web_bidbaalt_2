@@ -1,0 +1,32 @@
+{% extends 'pages/base.html' %}
+{% load static %}
+{% block body_attributes %} class="account-body"{% endblock %}
+{% block page_styles %}{% include 'pages/account_styles.html' %}{% endblock %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block message_actions %}{% endblock %}
+{% block content %}
+<main class="account-page">
+    <aside class="account-sidebar">
+        <a class="account-logo" href="{% url 'home' %}">
+            <img src="{% static 'pages/logo/home_logo.avif' %}" alt="Olive &amp; June">
+        </a>
+        <nav class="account-nav" aria-label="My account">
+            <a href="{% url 'orders' %}"{% if active_account_page == 'orders' %} aria-current="page"{% endif %}>Orders</a>
+            <a href="{% url 'profile' %}"{% if active_account_page == 'profile' %} aria-current="page"{% endif %}>Profile</a>
+            <a href="{% url 'wishlist' %}">Wishlist</a>
+            <a href="{% url 'shop' %}">Shop</a>
+            <a href="{% url 'home' %}#community">The Olive You Club</a>
+            {% if user.is_staff and perms.shop.view_product %}
+                <a href="{% url 'shop:manage' %}">Manage products</a>
+            {% endif %}
+        </nav>
+    </aside>
+    <div class="account-content">
+        {% block account_content %}{% endblock %}
+    </div>
+    <a class="account-close" href="{% url 'home' %}" aria-label="Back to home">
+        <img src="{% static 'pages/logo/cancel.png' %}" alt="">
+    </a>
+</main>
+{% endblock %}

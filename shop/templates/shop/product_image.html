@@ -1,0 +1,8 @@
+{% load static %}
+{% if product.image %}
+    <img src="{{ product.image.url }}" alt="{{ product.image_alt|default:product.name }}">
+{% elif product.static_image %}
+    <img src="{% static product.static_image %}" alt="{{ product.image_alt|default:product.name }}">
+{% else %}
+    <img src="{% static 'pages/logo/home_logo.avif' %}" alt="{{ product.name }}">
+{% endif %}

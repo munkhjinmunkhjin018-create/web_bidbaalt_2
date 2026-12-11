@@ -11,7 +11,9 @@
             <p>Share the nail happiness with your friends.</p>
         </div>
 
-        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thanks for subscribing!');">
+        <form class="newsletter-form" method="post" action="{% url 'shop:subscribe' %}">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
             <label for="footer-email">
                 Sign up for emails to receive offers and updates.
             </label>
@@ -20,6 +22,7 @@
                 <input
                     type="email"
                     id="footer-email"
+                    name="email"
                     placeholder="Email address"
                     required
                 >
@@ -64,7 +67,7 @@
 
             <a href="#faq">FAQs</a>
             <a href="#shipping">Shipping & Returns</a>
-            <a href="#orders">Order Tracking</a>
+            <a href="{% url 'orders' %}">Order Tracking</a>
             <a href="#contact">Contact Us</a>
         </div>
 

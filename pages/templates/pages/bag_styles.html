@@ -1,0 +1,228 @@
+<style id="bag-styles">
+    .nav-icons .bag-icon-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        width: 28px;
+        height: 32px;
+        color: #30252b;
+    }
+
+    .nav-icons .bag-logo {
+        display: block;
+        width: 24px;
+        height: 24px;
+        object-fit: contain;
+    }
+
+    .bag-count {
+        position: absolute;
+        top: -1px;
+        right: -5px;
+        z-index: 1;
+        min-width: 17px;
+        padding: 2px 4px;
+        border-radius: 999px;
+        background: #803b56;
+        color: white;
+        font: bold 10px/13px Arial, sans-serif;
+        text-align: center;
+    }
+
+    .bag-count[hidden] {
+        display: none;
+    }
+
+    .bag-drawer {
+        box-sizing: border-box;
+        position: fixed;
+        inset: 0 0 0 auto;
+        width: min(100%, 440px);
+        max-width: 100%;
+        height: 100%;
+        height: 100dvh;
+        max-height: 100%;
+        margin: 0 0 0 auto;
+        padding: 0;
+        overflow: hidden;
+        border: 0;
+        background: white;
+        color: #30252b;
+        box-shadow: -12px 0 36px rgb(40 24 31 / 18%);
+    }
+
+    .bag-drawer[open] {
+        animation: bag-enter 180ms ease-out;
+    }
+
+    .bag-drawer::backdrop {
+        background: rgb(29 18 23 / 45%);
+    }
+
+    @keyframes bag-enter {
+        from { transform: translateX(100%); }
+        to { transform: translateX(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .bag-drawer[open] { animation: none; }
+    }
+
+    .bag-drawer-panel {
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        height: 100%;
+    }
+
+    .bag-drawer-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 18px 22px;
+        background: #f9edf0;
+    }
+
+    .bag-drawer-heading h2 {
+        margin: 0;
+        font-size: 1.375rem;
+    }
+
+    .bag-drawer-heading button {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border: 1px solid #ead8df;
+        border-radius: 50%;
+        background: white;
+        color: inherit;
+        font: 25px/1 Arial, sans-serif;
+        cursor: pointer;
+    }
+
+    .bag-drawer-content {
+        display: grid;
+        min-height: 0;
+        padding: 12px 22px 22px;
+    }
+
+    .bag-drawer-content > [data-bag-count] {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    .bag-lines {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .bag-drawer .bag-lines {
+        flex: 1;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .bag-line {
+        display: grid;
+        grid-template-columns: 64px minmax(0, 1fr) auto;
+        gap: 10px;
+        align-items: start;
+        padding: 12px 0;
+        border-bottom: 1px solid #f1e2e8;
+        overflow-wrap: anywhere;
+    }
+
+    .bag-line img {
+        display: block;
+        width: 64px;
+        height: 64px;
+        border-radius: 9px;
+        object-fit: contain;
+        background: #f9edf0;
+    }
+
+    .bag-line .product-link {
+        color: inherit;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .bag-line .product-link:hover {
+        text-decoration: underline;
+    }
+
+    .bag-unit-price,
+    .bag-feedback {
+        font-size: 0.875rem;
+    }
+
+    .bag-unit-price {
+        margin-top: 4px;
+        color: #654f58;
+    }
+
+    .bag-feedback {
+        color: #803b56;
+    }
+
+    .bag-controls {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-top: 8px;
+    }
+
+    .bag-controls button {
+        min-width: 30px;
+        min-height: 30px;
+        padding: 3px 6px;
+        border: 1px solid #e8d4dd;
+        border-radius: 6px;
+        background: white;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+    }
+
+    .bag-controls button:disabled {
+        opacity: 0.45;
+        cursor: default;
+    }
+
+    .bag-controls .bag-remove {
+        border: 0;
+        font-size: 0.8125rem;
+        text-decoration: underline;
+    }
+
+    .bag-totals p {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin: 14px 0;
+    }
+
+    .bag-totals .bag-checkout {
+        display: block;
+        padding: 12px;
+        border-radius: 999px;
+        background: #30252b;
+        color: white;
+        font-weight: bold;
+        text-align: center;
+        text-decoration: none;
+    }
+
+    .bag-totals .bag-checkout:hover {
+        background: #803b56;
+    }
+
+    .bag-empty {
+        margin: 14px 0;
+    }
+</style>

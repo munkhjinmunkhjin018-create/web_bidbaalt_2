@@ -1,0 +1,12 @@
+{% extends 'pages/base.html' %}
+{% block title %}Delete product{% endblock %}
+{% block content %}
+<main class="shop-page shop-panel">
+    <h1>Delete {{ object.name }}?</h1>
+    <form method="post" class="shop-form">
+        {% csrf_token %}
+        <button type="submit">Delete product</button>
+    </form>
+    <a href="{% url 'shop:manage' %}">Cancel</a>
+</main>
+{% endblock %}

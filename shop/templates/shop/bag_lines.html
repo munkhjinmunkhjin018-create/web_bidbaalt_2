@@ -1,0 +1,35 @@
+{% if items %}
+    <ul class="bag-lines">
+        {% for item in items %}
+            <li class="bag-line">
+                {% include 'shop/product_image.html' with product=item.product %}
+                <div>
+                    <p>{% include 'shop/product_name.html' with product=item.product %}</p>
+                    <p class="bag-unit-price">${{ item.product.price|floatformat:2 }} each</p>
+                    {% if item.quantity > item.product.stock %}
+                        <p class="bag-feedback">Only {{ item.product.stock }} in stock.</p>
+                    {% endif %}
+                    <form method="post" action="{% url 'shop:change_bag' item.product.pk %}" class="bag-controls" data-bag-change>
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ return_to }}">
+                        <button type="submit" name="step" value="-1"
+                                aria-label="Decrease {{ item.product.name }} quantity">−</button>
+                        <span aria-label="Quantity {{ item.quantity }}">{{ item.quantity }}</span>
+                        <button type="submit" name="step" value="1"
+                                aria-label="Increase {{ item.product.name }} quantity"
+                                {% if item.quantity >= item.product.stock or item.quantity >= 99 %}disabled{% endif %}>+</button>
+                        <button type="submit" name="quantity" value="0" class="bag-remove"
+                                aria-label="Remove {{ item.product.name }}">Remove</button>
+                    </form>
+                </div>
+                <strong>${{ item.subtotal|floatformat:2 }}</strong>
+            </li>
+        {% endfor %}
+    </ul>
+    <div class="bag-totals">
+        <p><span>Subtotal</span><strong>${{ subtotal|floatformat:2 }}</strong></p>
+        <a class="bag-checkout" href="{% url 'shop:checkout' %}">Checkout</a>
+    </div>
+{% else %}
+    <p class="bag-empty">Your bag is empty. <a href="{% url 'shop' %}">Continue shopping</a></p>
+{% endif %}
